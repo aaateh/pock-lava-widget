@@ -1,6 +1,6 @@
 # Lava widget for Pock («Лава-лампа»)
 
-> **EN:** Touch Bar widget for [Pock](https://pock.app): a horizontal neon "plasma vial" — glowing droplets rise slowly out of a pool, merge gooey-style and sink back; a native Swift port of the [Uiverse](https://uiverse.io/Yaseen549/sweet-mayfly-18) CSS element, eight times slower than the source (twelve when expanded); a tap cycles through seven neon palettes, a 0.6 s press expands the same lamp to the widest bar the host shows; silent while the Mac sleeps.
+> **EN:** Touch Bar widget for [Pock](https://pock.app): a horizontal neon "plasma vial" — glowing droplets rise slowly out of a pool, merge gooey-style and sink back; a native Swift port of the [Uiverse](https://uiverse.io/Yaseen549/sweet-mayfly-18) CSS element, eight times slower than the source (thirty-two when expanded); a tap cycles through seven neon palettes, a 0.6 s press expands the same lamp to the widest bar the host shows; silent while the Mac sleeps.
 
 Виджет для Touch Bar ([Pock](https://pock.app)): **одна лава-лампа** — тёмная стеклянная капсула, в которой неоновые капли медленно всплывают из лужи, сливаются и оседают обратно. Это нативный порт CSS-элемента «plasma vial» с Uiverse.io (автор Yaseen549, MIT), переписанный на Swift/AppKit/Core Image. Текста нет. **Короткий тап — следующий цвет** (7 палитр по кругу, выбор запоминается). **Долгое нажатие 0.6 с** разворачивает эту же лампу на всю панель и возвращает обратно.
 
@@ -14,7 +14,7 @@
 
 ## Что делает
 
-- **Горизонтальная капсула** — тёмный градиент `#050b14 → #020408`, тонкая кромка и внутренние свечения цвета палитры, светлая «стеклянная» полоса сверху. **Без подставки и без внешней тени/свечения**: за пределами капсулы всё прозрачно.
+- **Горизонтальная капсула** — тёмный градиент `#050b14 → #020408`, тонкая кромка и внутренние свечения цвета палитры. **Без подставки и без внешней тени/свечения**: за пределами капсулы всё прозрачно.
 - **Неоновая жидкость** — **один плавный градиент вдоль капсулы**: нижний цвет палитры у левой лужи → верхний у правого конца; каждая капля берёт цвет по своему положению. Капли и две «лужи» по концам сливаются **gooey**-эффектом (размытие + жёсткий порог по прозрачности), как в исходнике. В самом исходнике у каждой капли свой градиент, и он поворачивается вместе с ней — на панели это читалось как «кривой» градиент, поэтому заменено на общий.
 - **Тап = следующая палитра.** Семь пар неоновых цветов, классика лавовых ламп; тап по виджету переключает палитру сразу. Выбор хранится в настройках Pock (`lava.paletteIndex`) и переживает перезапуск. Если у старой отдельной широкой лампы остался ключ `lavawide.paletteIndex`, объединённая лампа перенимает его **один раз** и только когда своего выбора ещё нет.
 - **Долгое нажатие 0.6 с = разворот на всю панель Pock.** Эта же лампа растягивается за 0.4 с (ease-in-out) на **всю ширину панели Pock** — здесь 756 pt (потолок 760 pt на более широком хосте), без зашитой системной зоны. Остальные виджеты Pock на время разворота скрываются штатным механизмом AppKit: лампе выдаётся высший `visibilityPriority`, соседям — низший, и `NSTouchBarView` сам убирает/отсоединяет не поместившиеся элементы; исходные приоритеты запоминаются и точно возвращаются. Системный Control Strip (Wi‑Fi/батарея/часы) находится вне окна Pock и не трогается. Повторное долгое — точный возврат всех виджетов. Режим запоминается (`lava.isWide`): после пересоздания панели Pock лампа снова широкая, а по таймеру она **никогда** не сворачивается. Жесты читаются вручную (`touchesBegan/Ended/Cancelled` + `mouseDown/Up`), без `NSClickGestureRecognizer` и `NSPressGestureRecognizer`: на живой панели они ломались. На распознанное долгое жидкость вспыхивает (оттенок +60° на 0.3 с).
@@ -85,7 +85,7 @@ Pock должен быть уже установлен (скрипт берёт 
 | `acrossShift` | `0` | Сдвиг дорожек капель поперёк капсулы (в пунктах). `0` — как в исходнике (капли ближе к нижнему краю), `-3.3` — по центру |
 | `blurSigmaSourcePx`, `gooSlope`, `gooIntercept` | `7`, `22`, `-9` | gooey-фильтр исходника: размытие и порог слияния |
 
-Палитры — список `LavaPalettes.all` в `Sources/LavaScene.swift` (пары «верх / низ», 0xRRGGBB); кромка и сила внутренних бликов — константы в начале `Sources/LavaRenderer.swift`.
+Палитры — список `LavaPalettes.all` в `Sources/LavaScene.swift` (пары «верх / низ», 0xRRGGBB); кромка и сила внутренних свечений — константы в начале `Sources/LavaRenderer.swift`.
 
 ## Тесты
 

@@ -42,8 +42,8 @@
 //  CIGaussianBlur inputRadius is the sigma itself (measured: radius /
 //  sigma = 1.00 on both the software and the Metal renderer).
 //
-//  The capsule itself is static (dark gradient, inner glows, the glass
-//  highlight strip, two ::after inset shadows) and pre-rendered; it is
+//  The capsule itself is static (dark gradient, inner glows, two ::after
+//  inset shadows) and pre-rendered; it is
 //  rebuilt only when the geometry (`update(config:)`) or the palette
 //  (`setPalette(_:)`) changes. Per frame only the mask is redrawn.
 //  Everything is clipped to the pill outline: no pixel is ever drawn
@@ -387,31 +387,7 @@ final class LavaRenderer {
         return ctx.makeImage()!
     }
 
-    /// ::before glass highlight: a 170 × 12 source px strip along the
-    /// top edge (the source's left), blurred by 1 source px. White on
-    /// transparency; the caller draws it at the wanted alpha.
-    private func makeHighlightImage() -> CGImage {
-        // The strip runs along 85 % of the width: exactly the source's
-        // 170 px × 0.6 = 102 pt in the compact capsule, and a long glass
-        // highlight in a wide one.
-        let thickness = 12 * config.acrossScale
-        let gap = 10 * config.acrossScale
-        let length = canvasRect.width * 0.85
-        let top = capsuleRect.maxY - gap
-        let strip = CGRect(x: canvasRect.midX - length / 2, y: top - thickness, width: length, height: thickness)
-        let pixels = CGSize(width: canvasRect.width * scale, height: canvasRect.height * scale)
-        let ctx = LavaRenderer.makeContext(size: pixels)!
-        ctx.scaleBy(x: scale, y: scale)
-        ctx.addPath(LavaRenderer.pillPath(strip, radius: thickness / 2))
-        ctx.setFillColor(LavaRenderer.colour(1, 1, 1))
-        ctx.fillPath()
-        let blur = CIFilter(name: "CIGaussianBlur")!
-        blur.setValue(CIImage(cgImage: ctx.makeImage()!), forKey: kCIInputImageKey)
-        blur.setValue(1 * config.acrossScale * scale, forKey: kCIInputRadiusKey)
-        return ciContext.createCGImage(blur.outputImage!, from: CGRect(origin: .zero, size: pixels))!
-    }
-
-    /// Body gradient + inner glows + highlight strip. The glows and the
+    /// Body gradient + inner glows. The glows and the
     /// border take the palette colours, so the glass matches the fluid.
     private func makeBaseImage(palette: LavaPalette) -> CGImage {
         let ctx = LavaRenderer.makeContext(size: CGSize(width: canvasRect.width * scale, height: canvasRect.height * scale))!
@@ -432,10 +408,6 @@ final class LavaRenderer {
         drawInsetShadow(in: ctx, offsetPx: CGSize(width: 4 * scale, height: 0), blurPx: 10 * scale, colour: LavaRenderer.cgColor(palette.top, alpha: 0.12))
         drawInsetShadow(in: ctx, offsetPx: .zero, blurPx: 6 * scale, colour: LavaRenderer.cgColor(palette.top, alpha: 0.10))
 
-        let highlight = makeHighlightImage()
-        ctx.setAlpha(0.10)
-        ctx.draw(highlight, in: canvasRect)
-        ctx.setAlpha(1)
         ctx.restoreGState()
         return ctx.makeImage()!
     }
