@@ -1,6 +1,6 @@
 # Lava widget for Pock («Лава-лампа»)
 
-> **EN:** Touch Bar widget for [Pock](https://pock.app): a horizontal neon "plasma vial" — glowing droplets rise slowly out of a pool, merge gooey-style and sink back; a native Swift port of the [Uiverse](https://uiverse.io/Yaseen549/sweet-mayfly-18) CSS element, eight times slower than the source (thirty-two when expanded); a tap cycles through seven neon palettes, a 0.6 s press expands the same lamp to the widest bar the host shows; silent while the Mac sleeps.
+> **EN:** Touch Bar widget for [Pock](https://pock.app): a horizontal neon "plasma vial" — glowing droplets rise slowly out of a pool, merge gooey-style and sink back; a native Swift port of the [Uiverse](https://uiverse.io/Yaseen549/sweet-mayfly-18) CSS element, eight times slower than the source (twelve when expanded); a tap cycles through seven neon palettes, a 0.6 s press expands the same lamp to the widest bar the host shows; silent while the Mac sleeps.
 
 Виджет для Touch Bar ([Pock](https://pock.app)): **одна лава-лампа** — тёмная стеклянная капсула, в которой неоновые капли медленно всплывают из лужи, сливаются и оседают обратно. Это нативный порт CSS-элемента «plasma vial» с Uiverse.io (автор Yaseen549, MIT), переписанный на Swift/AppKit/Core Image. Текста нет. **Короткий тап — следующий цвет** (7 палитр по кругу, выбор запоминается). **Долгое нажатие 0.6 с** разворачивает эту же лампу на всю панель и возвращает обратно.
 
